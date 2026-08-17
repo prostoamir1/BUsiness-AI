@@ -1,0 +1,2946 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080b08">
+
+<title>Business AI — Создай свой бизнес</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap');
+
+:root{
+    --bg:#070907;
+    --bg2:#0b0f0b;
+    --card:#101510;
+    --card2:#141a14;
+    --border:#202920;
+
+    --yellow:#FFD83D;
+    --yellow2:#FFE873;
+
+    --green:#39E878;
+    --green2:#1fc65c;
+
+    --white:#f7f8f5;
+    --text:#d9ddd9;
+    --muted:#7f897f;
+    --danger:#ff5f5f;
+
+    --radius:20px;
+}
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+html{
+    scroll-behavior:smooth;
+}
+
+body{
+    min-height:100vh;
+    background:
+        radial-gradient(
+            circle at 50% -10%,
+            rgba(255,216,61,.11),
+            transparent 34%
+        ),
+        radial-gradient(
+            circle at 100% 40%,
+            rgba(57,232,120,.055),
+            transparent 28%
+        ),
+        var(--bg);
+
+    color:var(--white);
+    font-family:"DM Sans",sans-serif;
+}
+
+/* =========================
+   SCROLLBAR
+========================= */
+
+::-webkit-scrollbar{
+    width:7px;
+}
+
+::-webkit-scrollbar-track{
+    background:#070907;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#263027;
+    border-radius:20px;
+}
+
+/* =========================
+   HEADER
+========================= */
+
+.header{
+    height:82px;
+
+    position:sticky;
+    top:0;
+    z-index:1000;
+
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    padding:0 5%;
+
+    background:rgba(7,9,7,.78);
+    border-bottom:1px solid rgba(255,255,255,.055);
+
+    backdrop-filter:blur(22px);
+}
+
+/* LOGO */
+
+.logo{
+    display:flex;
+    align-items:center;
+    gap:13px;
+
+    text-decoration:none;
+    color:white;
+}
+
+.logo-symbol{
+    width:48px;
+    height:48px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:15px;
+
+    background:
+        linear-gradient(
+            145deg,
+            #1a241b,
+            #0d120e
+        );
+
+    border:1px solid #2a392c;
+
+    box-shadow:
+        inset 0 0 20px rgba(57,232,120,.04),
+        0 0 30px rgba(57,232,120,.04);
+}
+
+.logo-symbol span{
+    font-family:"Space Grotesk";
+    font-size:17px;
+    font-weight:700;
+}
+
+.logo-symbol .b{
+    color:var(--yellow);
+}
+
+.logo-symbol .a{
+    color:var(--green);
+}
+
+.logo-title{
+    font-family:"Space Grotesk";
+    font-weight:700;
+    font-size:22px;
+    letter-spacing:-1px;
+}
+
+.logo-title .business{
+    color:var(--yellow);
+}
+
+.logo-title .ai{
+    color:var(--green);
+}
+
+.logo-subtitle{
+    color:#687168;
+    font-size:8px;
+    letter-spacing:2px;
+    margin-top:2px;
+}
+
+/* NAV */
+
+.nav{
+    display:flex;
+    align-items:center;
+    gap:28px;
+}
+
+.nav a{
+    color:#8c958d;
+    text-decoration:none;
+    font-size:13px;
+
+    transition:.2s;
+}
+
+.nav a:hover{
+    color:white;
+}
+
+.header-right{
+    display:flex;
+    align-items:center;
+    gap:10px;
+}
+
+.login{
+    padding:10px 16px;
+
+    border:1px solid #293329;
+    border-radius:11px;
+
+    background:#101510;
+    color:white;
+
+    font-weight:600;
+}
+
+.login:hover{
+    border-color:#415143;
+}
+
+/* =========================
+   HERO
+========================= */
+
+.hero{
+    max-width:1150px;
+    margin:auto;
+
+    padding:
+        95px 25px
+        75px;
+
+    text-align:center;
+}
+
+.status{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+
+    padding:8px 14px;
+
+    border:1px solid #273329;
+    border-radius:50px;
+
+    background:#0d120e;
+
+    color:#99a39b;
+
+    font-size:11px;
+    letter-spacing:.4px;
+
+    margin-bottom:25px;
+}
+
+.status-dot{
+    width:7px;
+    height:7px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 10px var(--green);
+}
+
+.hero h1{
+    font-family:"Space Grotesk";
+
+    font-size:
+        clamp(48px,7vw,82px);
+
+    line-height:.98;
+
+    letter-spacing:-4px
+;
+
+    max-width:1000px;
+
+    margin:auto;
+}
+
+.hero h1 .yellow{
+    color:var(--yellow);
+}
+
+.hero h1 .green{
+    color:var(--green);
+}
+
+.hero-text{
+    max-width:670px;
+
+    margin:
+        27px auto
+        0;
+
+    color:#8d978e;
+
+    line-height:1.7;
+
+    font-size:16px;
+}
+
+.hero-buttons{
+    display:flex;
+    justify-content:center;
+    gap:12px;
+
+    margin-top:32px;
+}
+
+.btn-primary{
+    border:0;
+
+    background:
+        linear-gradient(
+            135deg,
+            var(--yellow),
+            var(--yellow2)
+        );
+
+    color:#10110c;
+
+    padding:15px 25px;
+
+    border-radius:13px;
+
+    font-weight:800;
+
+    box-shadow:
+        0 10px 35px
+        rgba(255,216,61,.08);
+
+    transition:.25s;
+}
+
+.btn-primary:hover{
+    transform:translateY(-2px);
+
+    box-shadow:
+        0 15px 40px
+        rgba(255,216,61,.17);
+}
+
+.btn-secondary{
+    border:1px solid #283129;
+
+    background:#101510;
+
+    color:white;
+
+    padding:15px 23px;
+
+    border-radius:13px;
+
+    font-weight:600;
+}
+
+.btn-secondary:hover{
+    border-color:#3b493e;
+}
+
+/* =========================
+   GENERATOR
+========================= */
+
+.generator-wrapper{
+    max-width:1050px;
+
+    margin:
+        0 auto
+        100px;
+
+    padding:0 22px;
+}
+
+.generator{
+    position:relative;
+
+    background:
+        linear-gradient(
+            145deg,
+            #111711,
+            #0b100c
+        );
+
+    border:1px solid #202a21;
+
+    border-radius:27px;
+
+    padding:30px;
+
+    box-shadow:
+        0 30px 100px
+        rgba(0,0,0,.35);
+}
+
+.generator::before{
+    content:"";
+
+    position:absolute;
+
+    left:10%;
+    right:10%;
+    top:-1px;
+
+    height:1px;
+
+    background:
+        linear-gradient(
+            90deg,
+            transparent,
+            rgba(255,216,61,.7),
+            transparent
+        );
+}
+
+.generator-top{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:25px;
+}
+
+.generator-title{
+    display:flex;
+    align-items:center;
+    gap:12px;
+}
+
+.ai-icon{
+    width:42px;
+    height:42px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:#172019;
+
+    color:var(--green);
+
+    font-weight:800;
+}
+
+.generator-title h2{
+    font-family:"Space Grotesk";
+
+    font-size:22px;
+}
+
+.generator-title p{
+    color:#727d74;
+
+    font-size:11px;
+
+    margin-top:2px;
+}
+
+.ai-ready{
+    display:flex;
+    align-items:center;
+    gap:7px;
+
+    color:var(--green);
+
+    font-size:11px;
+}
+
+.ai-ready span{
+    width:6px;
+    height:6px;
+
+    border-radius:50%;
+
+    background:var(--green);
+
+    box-shadow:
+        0 0 9px var(--green);
+}
+
+/* FORM */
+
+.form-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:17px;
+}
+
+.form-group.full{
+    grid-column:1/-1;
+}
+
+.form-group label{
+    display:block;
+
+    color:#a2aaa3;
+
+    font-size:11px;
+
+    margin-bottom:8px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+
+    padding:14px 15px;
+
+    background:#080c09;
+
+    border:1px solid #263128;
+
+    color:white;
+
+    outline:none;
+
+    border-radius:12px;
+
+    font-family:inherit;
+
+    transition:.2s;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#535d55;
+}
+
+input:focus,
+select:focus,
+textarea:focus{
+    border-color:var(--green);
+
+    box-shadow:
+        0 0 0 3px
+        rgba(57,232,120,.045);
+}
+
+textarea{
+    min-height:105px;
+
+    resize:vertical;
+}
+
+select{
+    cursor:pointer;
+}
+
+.generate-btn{
+    width:100%;
+
+    border:0;
+
+    margin-top:19px;
+
+    padding:17px;
+
+    border-radius:13px;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--yellow),
+            var(--yellow2)
+        );
+
+    color:#10110c;
+
+    font-weight:900;
+
+    font-size:14px;
+
+    transition:.25s;
+}
+
+.generate-btn:hover{
+    transform:translateY(-1px);
+
+    box-shadow:
+        0 12px 35px
+        rgba(255,216,61,.12);
+}
+
+/* =========================
+   LOADING
+========================= */
+
+.loading{
+    display:none;
+
+    margin-top:20px;
+text-align:center;
+
+    padding:30px;
+
+    border-radius:15px;
+
+    background:#0a0f0b;
+
+    border:1px solid #1d281f;
+}
+
+.loader{
+    width:35px;
+    height:35px;
+
+    margin:0 auto 13px;
+
+    border:3px solid #263127;
+
+    border-top-color:var(--green);
+
+    border-radius:50%;
+
+    animation:spin .8s linear infinite;
+}
+
+@keyframes spin{
+    to{
+        transform:rotate(360deg);
+    }
+}
+
+/* =========================
+   RESULT
+========================= */
+
+.result{
+    display:none;
+
+    max-width:1050px;
+
+    margin:
+        0 auto
+        100px;
+
+    padding:0 22px;
+}
+
+.result-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:18px;
+}
+
+.result-header h2{
+    font-family:"Space Grotesk";
+
+    font-size:26px;
+}
+
+.result-actions{
+    display:flex;
+    gap:8px;
+}
+
+.small-btn{
+    border:1px solid #283229;
+
+    background:#101510;
+
+    color:#bdc5bd;
+
+    padding:9px 13px;
+
+    border-radius:9px;
+
+    font-size:11px;
+}
+
+/* BUSINESS HERO CARD */
+
+.business-overview{
+    display:grid;
+
+    grid-template-columns:
+        1.5fr 1fr;
+
+    gap:15px;
+
+    margin-bottom:15px;
+}
+
+.overview-card{
+    padding:25px;
+
+    border-radius:19px;
+
+    border:1px solid #202b22;
+
+    background:
+        linear-gradient(
+            145deg,
+            #111811,
+            #0c110d
+        );
+}
+
+.overview-main{
+    position:relative;
+
+    overflow:hidden;
+}
+
+.overview-main::after{
+    content:"AI";
+
+    position:absolute;
+
+    right:-20px;
+    bottom:-50px;
+
+    font-family:"Space Grotesk";
+
+    font-size:150px;
+
+    font-weight:800;
+
+    color:rgba(57,232,120,.025);
+}
+
+.business-label{
+    color:var(--green);
+
+    font-size:10px;
+
+    letter-spacing:1px;
+
+    margin-bottom:8px;
+}
+
+.business-name{
+    font-family:"Space Grotesk";
+
+    font-size:30px;
+
+    margin-bottom:8px;
+}
+
+.business-description{
+    color:#89938b;
+
+    font-size:13px;
+
+    line-height:1.65;
+
+    max-width:600px;
+}
+
+.money{
+    color:var(--yellow);
+
+    font-family:"Space Grotesk";
+
+    font-size:28px;
+
+    font-weight:700;
+}
+
+.money-label{
+    color:#778078;
+
+    font-size:10px;
+
+    margin-top:3px;
+}
+
+/* =========================
+   DASHBOARD GRID
+========================= */
+
+.dashboard{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+
+    margin-bottom:15px;
+}
+
+.metric{
+    background:#0f140f;
+
+    border:1px solid #202a21;
+
+    border-radius:17px;
+
+    padding:20px;
+}
+
+.metric-icon{
+    font-size:18px;
+
+    margin-bottom:15px;
+}
+
+.metric-label{
+    color:#737d75;
+
+    font-size:10px;
+
+    margin-bottom:5px;
+}
+
+.metric-value{
+    font-family:"Space Grotesk";
+
+    font-size:22px;
+}
+
+/* =========================
+   STEPS
+========================= */
+
+.steps-card{
+    background:#0e130f;
+
+    border:1px solid #202a21;
+
+    border-radius:20px;
+
+    padding:25px;
+
+    margin-bottom:15px;
+}
+
+.card-heading{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+
+    margin-bottom:22px;
+}
+
+.card-heading h3{
+    font-family:"Space Grotesk";
+
+    font-size:18px;
+}
+
+.progress-text{
+    color:#7c877e;
+
+    font-size:10px;
+}
+
+.progress{
+    height:5px;
+
+    border-radius:20px;
+
+    background:#1c251e;
+
+    margin-bottom:25px;
+
+    overflow:hidden;
+}
+
+.progress-bar{
+    width:0%;
+
+    height:100%;
+
+    background:
+        linear-gradient(
+            90deg,
+            var(--green),
+            var(--yellow)
+        );
+
+    transition:
+        width 1s ease;
+}
+
+.steps{
+    display:flex;
+
+    flex-direction:column;
+
+    gap:9px;
+}
+
+.step{
+    display:flex;
+
+    align-items:flex-start;
+
+    gap:14px;
+
+    padding:15px;
+
+    border:1px solid #1c251e;
+
+    background:#0b100c;
+
+    border-radius:13px;
+
+    transition:.2s;
+}
+
+.step:hover{
+    border-color:#344238;
+}
+
+.step-number{
+    min-width:32px;
+    height:32px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:9px;
+
+    background:#162018;
+
+    color:var(--green);
+
+    font-size:11px;
+font-weight:800;
+}
+
+.step-content h4{
+    font-size:13px;
+
+    margin-bottom:4px;
+}
+
+.step-content p{
+    color:#7f8981;
+
+    font-size:11px;
+
+    line-height:1.55;
+}
+
+.step-check{
+    margin-left:auto;
+
+    width:19px;
+    height:19px;
+
+    cursor:pointer;
+
+    accent-color:var(--green);
+}
+
+/* =========================
+   LOWER CARDS
+========================= */
+
+.lower-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(2,1fr);
+
+    gap:15px;
+}
+
+.info-card{
+    background:#0e130f;
+
+    border:1px solid #202a21;
+
+    border-radius:20px;
+
+    padding:23px;
+}
+
+.info-card h3{
+    font-family:"Space Grotesk";
+
+    font-size:17px;
+
+    margin-bottom:17px;
+}
+
+.budget-row{
+    display:flex;
+
+    justify-content:space-between;
+
+    padding:11px 0;
+
+    border-bottom:1px solid #192119;
+
+    color:#8d978f;
+
+    font-size:11px;
+}
+
+.budget-row:last-child{
+    border-bottom:0;
+}
+
+.budget-row strong{
+    color:white;
+}
+
+.tag{
+    display:inline-block;
+
+    padding:7px 9px;
+
+    border-radius:8px;
+
+    background:#172019;
+
+    color:#a9b3aa;
+
+    font-size:10px;
+
+    margin:3px;
+}
+
+.idea-list{
+    display:flex;
+
+    flex-wrap:wrap;
+
+    gap:5px;
+}
+
+/* =========================
+   FEATURES
+========================= */
+
+.features{
+    max-width:1150px;
+
+    margin:
+        0 auto
+        100px;
+
+    padding:0 22px;
+}
+
+.section-heading{
+    text-align:center;
+
+    margin-bottom:35px;
+}
+
+.section-heading h2{
+    font-family:"Space Grotesk";
+
+    font-size:39px;
+
+    letter-spacing:-2px;
+}
+
+.section-heading p{
+    color:#778078;
+
+    margin-top:9px;
+
+    font-size:13px;
+}
+
+.feature-grid{
+    display:grid;
+
+    grid-template-columns:
+        repeat(3,1fr);
+
+    gap:15px;
+}
+
+.feature{
+    padding:23px;
+
+    border:1px solid #1d271f;
+
+    background:#0d120e;
+
+    border-radius:18px;
+
+    transition:.25s;
+}
+
+.feature:hover{
+    transform:translateY(-4px);
+
+    border-color:#334036;
+
+    background:#101610;
+}
+
+.feature-icon{
+    width:43px;
+    height:43px;
+
+    display:flex;
+    align-items:center;
+    justify-content:center;
+
+    border-radius:12px;
+
+    background:#172018;
+
+    color:var(--green);
+
+    font-size:19px;
+
+    margin-bottom:17px;
+}
+
+.feature h3{
+    font-size:15px;
+
+    margin-bottom:7px;
+}
+
+.feature p{
+    color:#778078;
+
+    font-size:11px;
+
+    line-height:1.65;
+}
+
+/* =========================
+   CTA
+========================= */
+
+.cta{
+    max-width:1000px;
+
+    margin:
+        0 auto
+        100px;
+
+    padding:0 22px;
+}
+
+.cta-box{
+    position:relative;
+
+    overflow:hidden;
+
+    text-align:center;
+
+    padding:55px 25px;
+
+    border-radius:25px;
+
+    border:1px solid #2c382e;
+
+    background:
+        radial-gradient(
+            circle at 50% 0%,
+            rgba(255,216,61,.11),
+            transparent 45%
+        ),
+        #0d120e;
+}
+
+.cta-box h2{
+    font-family:"Space Grotesk";
+
+    font-size:35px;
+
+    margin-bottom:10px;
+}
+
+.cta-box p{
+    color:#7f897f;
+
+    font-size:13px;
+
+    margin-bottom:22px;
+}
+
+/* =========================
+   FOOTER
+========================= */
+
+.footer{
+    padding:35px 5%;
+
+    border-top:1px solid #161d17;
+
+    display:flex;
+
+    align-items:center;
+
+    justify-content:space-between;
+
+    color:#606a62;
+
+    font-size:10px;
+}
+
+.footer-logo{
+    font-family:"Space Grotesk";
+
+    font-size:15px;
+
+    color:var(--yellow);
+}
+
+.footer-logo span{
+    color:var(--green);
+}
+
+/* =========================
+   TOAST
+========================= */
+
+.toast{
+    position:fixed;
+
+    bottom:25px;
+    left:50%;
+
+    transform:
+        translate(-50%,100px);
+
+    background:#141b15;
+
+    border:1px solid #334037;
+
+    padding:12px 17px;
+
+    border-radius:11px;
+
+    color:white;
+
+    font-size:12px;
+
+    opacity:0;
+
+    transition:.3s;
+
+    z-index:9999;
+}
+
+.toast.show{
+    transform:
+        translate(-50%,0);
+
+    opacity:1;
+}
+
+/* =========================
+   MOBILE
+========================= */
+
+@media(max-width:850px){
+
+    .nav{
+        display:none;
+    }
+
+    .header{
+        padding:0 18px;
+}
+
+    .hero{
+        padding-top:65px;
+    }
+
+    .hero h1{
+        letter-spacing:-2.5px;
+    }
+
+    .business-overview{
+        grid-template-columns:1fr;
+    }
+
+    .dashboard{
+        grid-template-columns:1fr;
+    }
+
+    .feature-grid{
+        grid-template-columns:
+            repeat(2,1fr);
+    }
+
+}
+
+@media(max-width:600px){
+
+    .logo-title{
+        font-size:18px;
+    }
+
+    .logo-subtitle{
+        display:none;
+    }
+
+    .logo-symbol{
+        width:43px;
+        height:43px;
+    }
+
+    .hero{
+        padding:
+            55px 18px
+            60px;
+    }
+
+    .hero h1{
+        font-size:48px;
+
+        letter-spacing:-3px;
+    }
+
+    .hero-text{
+        font-size:14px;
+    }
+
+    .hero-buttons{
+        flex-direction:column;
+    }
+
+    .form-grid{
+        grid-template-columns:1fr;
+    }
+
+    .form-group.full{
+        grid-column:auto;
+    }
+
+    .generator{
+        padding:20px;
+    }
+
+    .generator-top{
+        align-items:flex-start;
+    }
+
+    .ai-ready{
+        display:none;
+    }
+
+    .feature-grid{
+        grid-template-columns:1fr;
+    }
+
+    .lower-grid{
+        grid-template-columns:1fr;
+    }
+
+    .result-header{
+        align-items:flex-start;
+        gap:10px;
+        flex-direction:column;
+    }
+
+    .section-heading h2{
+        font-size:32px;
+    }
+
+    .cta-box h2{
+        font-size:29px;
+    }
+
+    .footer{
+        flex-direction:column;
+        gap:10px;
+        text-align:center;
+    }
+
+}
+</style>
+</head>
+
+
+<body>
+
+<!-- =========================
+     HEADER
+========================= -->
+
+<header class="header">
+
+    <a href="#" class="logo">
+
+        <div class="logo-symbol">
+            <span class="b">B</span>
+            <span class="a">A</span>
+        </div>
+
+        <div>
+            <div class="logo-title">
+                <span class="business">Business</span>
+                <span class="ai"> AI</span>
+            </div>
+
+            <div class="logo-subtitle">
+                SMART BUSINESS ENGINE
+            </div>
+        </div>
+
+    </a>
+
+
+    <nav class="nav">
+        <a href="#generator">Генератор</a>
+        <a href="#features">Возможности</a>
+        <a href="#result">Проекты</a>
+        <a href="#">Тарифы</a>
+    </nav>
+
+
+    <div class="header-right">
+        <button class="login" onclick="showToast('Авторизация будет доступна после подключения аккаунтов')">
+            Войти
+        </button>
+    </div>
+
+</header>
+
+
+<!-- =========================
+     HERO
+========================= -->
+
+<section class="hero">
+
+    <div class="status">
+        <span class="status-dot"></span>
+        BUSINESS AI ENGINE ONLINE
+    </div>
+
+
+    <h1>
+        Преврати свой бюджет
+        <span class="yellow">в бизнес</span>
+    </h1>
+
+
+    <p class="hero-text">
+        Расскажи Business AI, сколько у тебя денег,
+        чем ты интересуешься и какой доход хочешь получать.
+        Система построит персональную бизнес-модель
+        и покажет путь от идеи до первых клиентов.
+    </p>
+
+
+    <div class="hero-buttons">
+
+        <button
+            class="btn-primary"
+            onclick="scrollToGenerator()"
+        >
+            Создать бизнес →
+        </button>
+
+        <button
+            class="btn-secondary"
+            onclick="document.querySelector('#features').scrollIntoView({behavior:'smooth'})"
+        >
+            Возможности
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     GENERATOR
+========================= -->
+
+<section
+    class="generator-wrapper"
+    id="generator"
+>
+
+<div class="generator">
+
+    <div class="generator-top">
+
+        <div class="generator-title">
+
+            <div class="ai-icon">
+                AI
+            </div>
+
+            <div>
+                <h2>
+                    Создай свой бизнес
+                </h2>
+
+                <p>
+                    Заполни несколько полей — остальное сделает система
+                </p>
+            </div>
+
+        </div>
+
+
+        <div class="ai-ready">
+            <span></span>
+AI готов к работе
+        </div>
+
+    </div>
+
+
+
+    <div class="form-grid">
+
+
+        <!-- БЮДЖЕТ -->
+
+        <div class="form-group">
+
+            <label>
+                Стартовый бюджет
+            </label>
+
+            <input
+                id="budget"
+                type="number"
+                placeholder="Например: 150000"
+            >
+
+        </div>
+
+
+
+        <!-- ГОРОД -->
+
+        <div class="form-group">
+
+            <label>
+                Где хотите работать?
+            </label>
+
+            <input
+                id="location"
+                type="text"
+                placeholder="Москва, Дубай, онлайн..."
+            >
+
+        </div>
+
+
+
+        <!-- ФОРМАТ -->
+
+        <div class="form-group">
+
+            <label>
+                Формат бизнеса
+            </label>
+
+            <select id="format">
+
+                <option value="auto">
+                    🤖 Не знаю — выберите сами
+                </option>
+
+                <option value="online">
+                    🌐 Онлайн
+                </option>
+
+                <option value="offline">
+                    🏢 Оффлайн
+                </option>
+
+                <option value="both">
+                    ⚡ Онлайн + оффлайн
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- ОПЫТ -->
+
+        <div class="form-group">
+
+            <label>
+                Опыт в бизнесе
+            </label>
+
+            <select id="experience">
+
+                <option value="new">
+                    Новичок
+                </option>
+
+                <option value="some">
+                    Есть небольшой опыт
+                </option>
+
+                <option value="pro">
+                    Опытный предприниматель
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- ДОХОД -->
+
+        <div class="form-group">
+
+            <label>
+                Желаемый доход в месяц
+            </label>
+
+            <input
+                id="income"
+                type="number"
+                placeholder="Например: 200000"
+            >
+
+        </div>
+
+
+
+        <!-- ВРЕМЯ -->
+
+        <div class="form-group">
+
+            <label>
+                Сколько времени готовы уделять?
+            </label>
+
+            <select id="time">
+
+                <option>
+                    1–2 часа в день
+                </option>
+
+                <option>
+                    3–5 часов в день
+                </option>
+
+                <option>
+                    6–8 часов в день
+                </option>
+
+                <option>
+                    Полный рабочий день
+                </option>
+
+            </select>
+
+        </div>
+
+
+
+        <!-- ИНТЕРЕСЫ -->
+
+        <div class="form-group full">
+
+            <label>
+                Ваши интересы, навыки и предпочтения
+            </label>
+
+            <textarea
+                id="interests"
+                placeholder="Например: автомобили, одежда, игры, спорт, технологии, дизайн..."
+            ></textarea>
+
+        </div>
+
+    </div>
+
+
+
+    <button
+        class="generate-btn"
+        onclick="generateBusiness()"
+    >
+        ✦ Сгенерировать бизнес-план
+    </button>
+
+
+
+    <div
+        class="loading"
+        id="loading"
+    >
+
+        <div class="loader"></div>
+
+        <div>
+            Business AI анализирует ваши данные...
+        </div>
+
+    </div>
+
+</div>
+
+</section>
+
+
+
+<!-- =========================
+     RESULT
+========================= -->
+
+<section
+    class="result"
+    id="result"
+>
+
+    <div class="result-header">
+
+        <h2>
+            Ваш персональный бизнес
+        </h2>
+
+
+        <div class="result-actions">
+
+            <button
+                class="small-btn"
+                onclick="saveProject()"
+            >
+                Сохранить
+            </button>
+
+            <button
+                class="small-btn"
+                onclick="window.print()"
+            >
+                PDF / Печать
+            </button>
+
+        </div>
+
+    </div>
+<!-- OVERVIEW -->
+
+    <div class="business-overview">
+
+
+        <div class="overview-card overview-main">
+
+            <div class="business-label">
+                BUSINESS AI RECOMMENDATION
+            </div>
+
+            <div
+                class="business-name"
+                id="businessName"
+            >
+                Ваш бизнес
+            </div>
+
+            <div
+                class="business-description"
+                id="businessDescription"
+            >
+                Здесь появится персональная бизнес-модель.
+            </div>
+
+        </div>
+
+
+
+        <div class="overview-card">
+
+            <div class="business-label">
+                ЦЕЛЕВОЙ ДОХОД
+            </div>
+
+            <div
+                class="money"
+                id="targetIncome"
+            >
+                0 ₽
+            </div>
+
+            <div class="money-label">
+                ориентир на месяц
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- METRICS -->
+
+    <div class="dashboard">
+
+        <div class="metric">
+
+            <div class="metric-icon">
+                💰
+            </div>
+
+            <div class="metric-label">
+                СТАРТОВЫЙ БЮДЖЕТ
+            </div>
+
+            <div
+                class="metric-value"
+                id="metricBudget"
+            >
+                0 ₽
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-icon">
+                📈            </div>
+
+            <div class="metric-label">
+                ОЦЕНКА СЛОЖНОСТИ
+            </div>
+
+            <div
+                class="metric-value"
+                id="metricDifficulty"
+            >
+                —
+            </div>
+
+        </div>
+
+
+        <div class="metric">
+
+            <div class="metric-icon">
+                🚀            </div>
+
+            <div class="metric-label">
+                ПЕРВЫЕ ПРОДАЖИ
+            </div>
+
+            <div
+                class="metric-value"
+                id="metricSales"
+            >
+                —
+            </div>
+
+        </div>
+
+    </div>
+
+
+
+    <!-- STEPS -->
+
+    <div class="steps-card">
+
+        <div class="card-heading">
+
+            <h3>
+                Пошаговый запуск
+            </h3>
+
+            <span
+                class="progress-text"
+                id="progressText"
+            >
+                0 / 8 выполнено
+            </span>
+
+        </div>
+
+
+        <div class="progress">
+
+            <div
+                class="progress-bar"
+                id="progressBar"
+            ></div>
+
+        </div>
+
+
+        <div
+            class="steps"
+            id="steps"
+        >
+        </div>
+
+    </div>
+
+
+
+    <!-- LOWER -->
+
+    <div class="lower-grid">
+
+
+        <!-- БЮДЖЕТ -->
+
+        <div class="info-card">
+
+            <h3>
+                Распределение бюджета
+            </h3>
+
+            <div id="budgetPlan"></div>
+
+        </div>
+
+
+
+        <!-- ИДЕИ -->
+
+        <div class="info-card">
+
+            <h3>
+                Дополнительные идеи
+            </h3>
+
+            <div
+                class="idea-list"
+                id="ideas"
+            ></div>
+
+        </div>
+
+
+
+        <!-- МАРКЕТИНГ -->
+
+        <div class="info-card">
+
+            <h3>
+                Каналы привлечения
+            </h3>
+
+            <div
+                class="idea-list"
+                id="marketing"
+            ></div>
+
+        </div>
+
+
+
+        <!-- РИСКИ -->
+
+        <div class="info-card">
+
+            <h3>
+                На что обратить внимание
+            </h3>
+
+            <div
+                id="risks"
+            ></div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FEATURES
+========================= -->
+
+<section
+    class="features"
+    id="features"
+>
+
+    <div class="section-heading">
+
+        <h2>
+            Всё необходимое в одном месте
+        </h2>
+
+        <p>
+            Business AI — персональный центр управления бизнес-идеей.
+        </p>
+
+    </div>
+
+
+
+    <div class="feature-grid">
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ₽
+            </div>
+
+            <h3>
+                Анализ бюджета
+            </h3>
+
+            <p>
+                Система распределяет доступные деньги между
+                запуском, рекламой, операционными расходами
+                и резервом.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ✦
+            </div>
+
+            <h3>
+                Генератор бизнес-идей
+            </h3>
+
+            <p>
+                Подбирает направления на основе бюджета,
+                навыков, интересов и целей предпринимателя.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ✓
+            </div>
+
+            <h3>
+                План запуска
+            </h3>
+
+            <p>
+                Получайте последовательность действий
+                от идеи до первых клиентов.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ◈
+            </div>
+
+            <h3>
+                AI-маркетолог
+            </h3>
+
+            <p>
+                Идеи рекламных кампаний, контента,
+                офферов и каналов привлечения.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                📊            </div>
+
+            <h3>
+                Финансовая модель
+            </h3>
+
+            <p>
+                Оценка расходов, выручки, маржи,
+                окупаемости и точки безубыточности.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                ⚡
+            </div>
+
+            <h3>
+                AI-ассистент
+            </h3>
+
+            <p>
+                Помогает разбираться с задачами,
+                возникающими во время запуска бизнеса.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🧠            </div>
+
+            <h3>
+                Анализ конкурентов
+            </h3>
+
+            <p>
+                В будущем AI сможет исследовать рынок
+                и находить конкурентные преимущества.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🎯            </div>
+
+            <h3>
+                Цели и KPI
+            </h3>
+
+            <p>
+                Контролируйте количество клиентов,
+                продажи, прибыль и прогресс проекта.
+            </p>
+
+        </div>
+
+
+
+        <div class="feature">
+
+            <div class="feature-icon">
+                🔥            </div>
+
+            <h3>
+                Масштабирование
+            </h3>
+
+            <p>
+                После запуска система помогает определить,
+                когда и куда направлять дополнительные ресурсы.
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     CTA
+========================= -->
+
+<section class="cta">
+
+    <div class="cta-box">
+
+        <h2>
+            Готов построить свой бизнес?
+        </h2>
+
+        <p>
+            Введи свои данные — и Business AI начнёт анализ.
+        </p>
+
+        <button
+            class="btn-primary"
+            onclick="scrollToGenerator()"
+        >
+            Начать бесплатно →
+        </button>
+
+    </div>
+
+</section>
+
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="footer">
+
+    <div class="footer-logo">
+        Business <span>AI</span>
+    </div>
+
+    <div>
+        © 2026 Business AI. Все права защищены.
+    </div>
+
+    <div>
+        AI Business Platform
+    </div>
+
+</footer>
+
+
+
+<div
+    class="toast"
+    id="toast"
+></div>
+
+
+
+<script>
+
+/* =========================
+   HELPERS
+=========================*/
+
+function money(number){
+
+    return Number(number || 0)
+        .toLocaleString("ru-RU") + " ₽";
+
+}
+
+
+function scrollToGenerator(){
+
+    document
+        .getElementById("generator")
+        .scrollIntoView({
+            behavior:"smooth"
+        });
+
+}
+
+
+function showToast(text){
+
+    const toast =
+        document.getElementById("toast");
+
+    toast.innerText = text;
+
+    toast.classList.add("show");
+
+    setTimeout(() => {
+
+        toast.classList.remove("show");
+
+    },2500);
+
+}
+
+
+
+/* =========================
+   BUSINESS GENERATOR
+========================= */
+
+function generateBusiness(){
+
+    const budget =
+        Number(
+            document.getElementById("budget").value
+        ) || 100000;
+
+
+    const location =
+        document.getElementById("location").value.trim()
+        || "вашем городе";
+
+
+    const format =
+        document.getElementById("format").value;
+
+
+    const experience =
+        document.getElementById("experience").value;
+
+
+    const income =
+        Number(
+            document.getElementById("income").value
+        ) || budget * 0.7;
+
+
+    const time =
+        document.getElementById("time").value;
+
+
+    const interests =
+        document.getElementById("interests").value.trim()
+        || "универсальный рынок";
+
+
+
+    /* SHOW LOADING */
+
+    const loading =
+        document.getElementById("loading");
+
+    loading.style.display = "block";
+
+
+    setTimeout(() => {
+
+        loading.style.display = "none";
+
+        buildBusiness(
+            budget,
+            location,
+            format,
+            experience,
+            income,
+            time,
+            interests
+        );
+
+    },1300);
+
+}
+
+
+
+/* =========================
+   BUILD BUSINESS
+========================= */
+
+function buildBusiness(
+    budget,
+    location,
+    format,
+    experience,
+    income,
+    time,
+    interests
+){
+
+    let businessName;
+
+    let description;
+
+    let difficulty;
+
+    let sales;
+
+    let budgetType;
+
+
+
+    /* =====================
+       BUSINESS LOGIC
+    ===================== */
+
+    if(budget < 50000){
+
+        businessName =
+            "AI Digital Studio";
+
+        description =
+            "Небольшой цифровой бизнес с минимальными стартовыми расходами. " +
+            "Основной фокус — услуги, цифровые продукты и продажи через интернет.";
+
+        difficulty =
+            "Лёгкая";
+
+        sales =
+            "1–4 недели";
+
+        budgetType =
+            "digital";
+
+    }
+
+    else if(budget < 150000){
+
+        businessName =
+            "Smart Commerce";
+
+        description =
+            "Компактный коммерческий проект с возможностью начать с малого " +
+            "и постепенно увеличивать ассортимент и рекламный бюджет.";
+
+        difficulty =
+            "Средняя";
+
+        sales =
+            "2–6 недель";
+
+        budgetType =
+            "commerce";
+
+    }
+
+    else if(budget < 500000){
+
+        businessName =
+            "Growth Business";
+
+        description =
+            "Бизнес-модель среднего масштаба с отдельным бюджетом " +
+            "на продукт, маркетинг и развитие клиентской базы.";
+
+        difficulty =
+            "Средняя";
+
+        sales =
+            "1–3 месяца";
+
+        budgetType =
+            "growth";
+
+    }
+
+    else{
+
+        businessName =
+            "Scale Business";
+
+        description =
+            "Масштабируемая модель бизнеса с возможностью сформировать " +
+            "команду, полноценный маркетинг и несколько источников дохода.";
+
+        difficulty =
+            "Высокая";
+
+        sales =
+            "1–4 месяца";
+
+        budgetType =
+            "scale";
+
+    }
+
+
+
+    /* FORMAT */
+
+    if(format === "online"){
+
+        description +=
+            " Формат адаптирован под полностью онлайн-продажи.";
+
+    }
+
+    if(format === "offline"){
+
+        description +=
+            " Основной акцент сделан на локальный рынок.";
+
+    }
+
+
+
+    /* EXPERIENCE */
+
+    if(experience === "new"){
+
+        description +=
+            " План специально упрощён дляначинающего предпринимателя.";
+
+    }
+
+
+
+    /* =====================
+       OUTPUT
+    ===================== */
+
+    document
+        .getElementById("businessName")
+        .innerText =
+            businessName;
+
+
+    document
+        .getElementById("businessDescription")
+        .innerText =
+            description;
+
+
+    document
+        .getElementById("targetIncome")
+        .innerText =
+            money(income);
+
+
+    document
+        .getElementById("metricBudget")
+        .innerText =
+            money(budget);
+
+
+    document
+        .getElementById("metricDifficulty")
+        .innerText =
+            difficulty;
+
+
+    document
+        .getElementById("metricSales")
+        .innerText =
+            sales;
+
+
+
+    /* =====================
+       STEPS
+    ===================== */
+
+    const steps = [
+
+        [
+            "01",
+            "Исследовать рынок",
+            `Изучите спрос в ${location}. Найдите минимум 10 конкурентов, сравните их цены, предложения и способы привлечения клиентов.`
+        ],
+
+        [
+            "02",
+            "Определить продукт",
+            `Сформируйте конкретное предложение для клиентов. Используйте ваши интересы: ${interests}.`
+        ],
+
+        [
+            "03",
+            "Создать первую версию",
+            `Не начинайте сразу с большой версии проекта. Сделайте минимальную рабочую версию и проверьте её на первых клиентах.`
+        ],
+
+        [
+            "04",
+            "Создать бренд",
+            "Придумайте название, логотип, фирменный стиль, страницы в социальных сетях и простой сайт."
+        ],
+
+        [
+            "05",
+            "Запустить маркетинг",
+            "Подготовьте контент, рекламные объявления, специальные предложения и несколько каналов привлечения клиентов."
+        ],
+
+        [
+            "06",
+            "Получить первых клиентов",
+            "Главная задача первого этапа — не масштаб, а получение первых реальных покупателей и обратной связи."
+        ],
+
+        [
+            "07",
+            "Посчитать экономику",
+            "Отслеживайте расходы, выручку, стоимость привлечения клиента, средний чек и прибыль."
+        ],
+
+        [
+            "08",
+            "Масштабировать",
+            "После подтверждения спроса постепенно увеличивайте рекламный бюджет, автоматизируйте процессы и расширяйте продукт."
+        ]
+
+    ];
+
+
+
+    const stepsContainer =
+        document.getElementById("steps");
+
+
+    stepsContainer.innerHTML = "";
+
+
+    steps.forEach((step,index) => {
+
+        const element =
+            document.createElement("div");
+
+        element.className = "step";
+
+
+        element.innerHTML = `
+
+            <div class="step-number">
+                ${step[0]}
+            </div>
+
+            <div class="step-content">
+
+                <h4>
+                    ${step[1]}
+                </h4>
+
+                <p>
+                    ${step[2]}
+                </p>
+
+            </div>
+
+            <input
+                type="checkbox"
+                class="step-check"
+                onchange="updateProgress()"
+            >
+
+        `;
+
+
+        stepsContainer.appendChild(element);
+
+    });
+
+
+
+    /* =====================
+       BUDGET
+    ===================== */
+
+    let product =
+        budget * 0.30;
+
+    let marketing =
+        budget * 0.25;
+
+    let operations =
+        budget * 0.15;
+
+    let reserve =
+        budget * 0.30;
+
+
+    document
+        .getElementById("budgetPlan")
+        .innerHTML = `
+
+            <div class="budget-row">
+                <span>Продукт / товар</span>
+                <strong>${money(product)}</strong>
+            </div>
+
+            <div class="budget-row">
+                <span>Маркетинг</span>
+                <strong>${money(marketing)}</strong>
+            </div>
+
+            <div class="budget-row">
+                <span>Операционные расходы</span>
+                <strong>${money(operations)}</strong>
+            </div>
+
+            <div class="budget-row">
+                <span>Резерв</span>
+                <strong>${money(reserve)}</strong>
+            </div>
+
+        `;
+
+
+
+    /* =====================
+       IDEAS
+    ===================== */
+
+    const ideas = [
+
+        "Онлайн-магазин",
+        "Цифровые услуги",
+        "Подписка",
+        "Маркетплейс",
+        "Консалтинг",
+        "Партнёрства",
+        "Контент",
+        "Автоматизация"
+    ];
+
+
+    document
+        .getElementById("ideas")
+        .innerHTML =
+            ideas.map
+(
+                x => `<span class="tag">${x}</span>`
+            ).join("");
+
+
+
+    /* =====================
+       MARKETING
+    ===================== */
+
+    const marketingChannels = [
+
+        "TikTok",
+        "Instagram",
+        "YouTube",
+        "Telegram",
+        "Контент",
+        "Реклама",
+        "Рекомендации",
+        "Партнёры"
+
+    ];
+
+
+    document
+        .getElementById("marketing")
+        .innerHTML =
+            marketingChannels
+                .map(
+                    x => `<span class="tag">${x}</span>`
+                )
+                .join("");
+
+
+
+    /* =====================
+       RISKS
+    ===================== */
+
+    document
+        .getElementById("risks")
+        .innerHTML = `
+
+        <div class="budget-row">
+            <span>Не тратьте весь бюджет сразу</span>
+        </div>
+
+        <div class="budget-row">
+            <span>Сначала проверьте спрос</span>
+        </div>
+
+        <div class="budget-row">
+            <span>Не масштабируйте неработающую рекламу</span>
+        </div>
+
+        <div class="budget-row">
+            <span>Считайте прибыль, а не только выручку</span>
+        </div>
+
+        `;
+
+
+
+    /* SHOW RESULT */
+
+    const result =
+        document.getElementById("result");
+
+    result.style.display = "block";
+
+
+    result.scrollIntoView({
+        behavior:"smooth"
+    });
+
+
+    /* RESET PROGRESS */
+
+    updateProgress();
+
+
+
+    /* SAVE DATA */
+
+    localStorage.setItem(
+        "businessAI_lastProject",
+        JSON.stringify({
+            businessName,
+            budget,
+            location,
+            income,
+            interests,
+            time
+        })
+    );
+
+}
+
+
+
+/* =========================
+   PROGRESS
+========================= */
+
+function updateProgress(){
+
+    const checkboxes =
+        document.querySelectorAll(
+            ".step-check"
+        );
+
+
+    if(!checkboxes.length)
+        return;
+
+
+    const checked =
+        [...checkboxes]
+            .filter(x => x.checked)
+            .length;
+
+
+    const percent =
+        (checked / checkboxes.length) * 100;
+
+
+    document
+        .getElementById("progressBar")
+        .style.width =
+            percent + "%";
+
+
+    document
+        .getElementById("progressText")
+        .innerText =
+            `${checked} / ${checkboxes.length} выполнено`;
+
+}
+
+
+
+/* =========================
+   SAVE
+========================= */
+
+function saveProject(){
+
+    const data =
+        localStorage.getItem(
+            "businessAI_lastProject"
+        );
+
+
+    if(!data){
+
+        showToast(
+            "Сначала создайте бизнес-план"
+        );
+
+        return;
+    }
+
+
+    showToast(
+        "Проект сохранён в вашем браузере ✓"
+    );
+
+}
+
+
+
+/* =========================
+   LOAD
+========================= */
+
+window.addEventListener(
+    "load",
+    () => {
+
+        const saved =
+            localStorage.getItem(
+                "businessAI_lastProject"
+            );
+
+
+        if(!saved)
+            return;
+
+
+        try{
+
+            const data =
+                JSON.parse(saved);
+
+
+            if(data.budget){
+
+                document
+                    .getElementById("budget")
+                    .value =
+                        data.budget;
+
+            }
+
+
+            if(data.location){
+
+                document
+                    .getElementById("location")
+                    .value =
+                        data.location;
+
+            }
+
+
+            if(data.income){
+
+                document
+                    .getElementById("income").value =
+                        data.income;
+
+            }
+
+
+            if(data.interests){
+
+                document
+                    .getElementById("interests")
+                    .value =
+                        data.interests;
+
+            }
+
+        }catch(e){
+
+            console.log(
+                "Saved project error"
+            );
+
+        }
+
+    }
+);
+
+</script>
+
+</body>
+</html>
